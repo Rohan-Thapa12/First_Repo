@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Motivation</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #a18cd1, #fbc2eb);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 2s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      padding: 40px;
+      text-align: center;
+      width: 90%;
+      max-width: 500px;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .quote {
+      font-size: 1.5rem;
+      font-style: italic;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .author {
+      font-size: 1rem;
+      color: #777;
+      margin-top: 10px;
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      background: #a18cd1;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #7f74b5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="quote" id="quote">Loading...</div>
+    <div class="author" id="author">—</div>
+    <button onclick="getRandomQuote()">New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      { quote: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" },
+      { quote: "The only limit to our realization of tomorrow is our doubts of today.", author: "Franklin D. Roosevelt" },
+      { quote: "Success is not final, failure is not fatal: It is the courage to continue that counts.", author: "Winston Churchill" },
+      { quote: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", author: "Ralph Waldo Emerson" },
+      { quote: "Act as if what you do makes a difference. It does.", author: "William James" }
+    ];
+
+    function getRandomQuote() {
+      const random = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quote").textContent = `"${random.quote}"`;
+      document.getElementById("author").textContent = `— ${random.author}`;
+    }
+
+    window.onload = getRandomQuote;
+  </script>
+</body>
+</html>
